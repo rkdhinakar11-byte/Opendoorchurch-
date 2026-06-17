@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Open Door Church Ministries – Arani</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --royal: #1a3a8f; --royal-dark: #0f2460; --gold: #c9a04e; --gold-light: #e6cb8e;
+      --flame: #b5651d; --sky: #5ba3d0; --white: #ffffff; --off-white: #fbfaf7;
+      --text: #2b2b3a; --muted: #6b6b85; --green: #2e7d32; --green-light: #81c784;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* ── PARTICLES ── */
+    #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .particle { position: absolute; border-radius: 50%; animation: floatUp linear infinite; opacity: 0; }
+    @keyframes floatUp { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:.6} 90%{opacity:.2} 100%{transform:translateY(-20px) scale(1);opacity:0} }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,20,70,0.97); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232,184,75,0.3);
+      transition: all 0.3s;
+    }
+    .nav-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4vw; height: 64px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 12px rgba(232,184,75,0.4); object-fit: cover; }
+    .nav-logo-text { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--gold); line-height: 1.2; }
+    .nav-links { display: flex; gap: 2px; list-style: none; align-items: center; flex-wrap: wrap; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a, .nav-links > li > button {
+      color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.75rem;
+      font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 4px; background: none; border: none;
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 4px;
+    }
+    .nav-links > li > a:hover, .nav-links > li > button:hover { color: var(--gold); background: rgba(232,184,75,0.08); }
+    .nav-dropdown { position: absolute; top: 100%; left: 0; min-width: 200px; background: rgba(10,20,70,0.98); border: 1px solid rgba(232,184,75,0.2); border-radius: 8px; padding: 8px; display: none; z-index: 200; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .nav-links > li:hover .nav-dropdown { display: block; animation: fadeDown 0.2s ease; }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    .nav-dropdown a { display: block; padding: 9px 14px; color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.78rem; border-radius: 4px; transition: all 0.15s; }
+    .nav-dropdown a:hover { background: rgba(232,184,75,0.1); color: var(--gold); }
+    .nav-special { background: var(--flame) !important; color: var(--white) !important; border-radius: 4px !important; font-weight: 700 !important; }
+    .nav-special:hover { background: #c45a00 !important; }
+    .nav-kana { background: var(--green) !important; color: var(--white) !important; border-radius: 4px !important; font-weight: 700 !important; }
+    .nav-kana:hover { background: #1b5e20 !important; }
+    .nav-signin { background: linear-gradient(135deg, var(--gold), var(--flame)) !important; color: var(--royal-dark) !important; border-radius: 4px !important; font-weight: 700 !important; }
+    .nav-signin:hover { opacity: 0.9; }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none; position: relative;
+      width: 46px; height: 46px; background: rgba(232,184,75,0.08);
+      border: 1.5px solid rgba(232,184,75,0.35); border-radius: 10px;
+      cursor: pointer; align-items: center; justify-content: center;
+      transition: background 0.3s, border-color 0.3s, transform 0.5s cubic-bezier(0.23,1,0.32,1);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: rgba(232,184,75,0.16); border-color: var(--gold); }
+    .nav-hamburger::before {
+      content: ''; position: absolute; inset: 0; border-radius: 10px;
+      background: radial-gradient(circle, rgba(232,184,75,0.25) 0%, transparent 70%);
+      opacity: 0; transform: scale(0); transition: opacity 0.4s, transform 0.5s;
+    }
+    .nav-hamburger:hover::before { opacity: 1; transform: scale(1); }
+    @keyframes hamburgerRing {
+      0%,100% { box-shadow: 0 0 0px rgba(232,184,75,0); }
+      50% { box-shadow: 0 0 12px rgba(232,184,75,0.35); }
+    }
+    .hb-lines { display: flex; flex-direction: column; gap: 5px; z-index: 1; }
+    .hb-lines span {
+      display: block; height: 2px; background: var(--gold); border-radius: 2px;
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease, width 0.4s ease;
+    }
+    .hb-lines span:nth-child(1) { width: 22px; animation: line1Float 2.5s ease-in-out infinite; }
+    .hb-lines span:nth-child(2) { width: 16px; animation: line2Float 2.5s ease-in-out infinite 0.3s; }
+    .hb-lines span:nth-child(3) { width: 22px; animation: line3Float 2.5s ease-in-out infinite 0.6s; }
+    @keyframes line1Float { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(2px) scaleX(0.85)} }
+    @keyframes line2Float { 0%,100%{transform:translateX(0);width:16px} 50%{transform:translateX(-2px);width:20px} }
+    @keyframes line3Float { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(2px) scaleX(0.85)} }
+    .nav-hamburger.open { background: rgba(232,184,75,0.18); border-color: var(--gold); transform: rotate(360deg); }
+    .nav-hamburger.open .hb-lines span:nth-child(1) { animation: none; transform: translateY(7px) rotate(45deg); width: 22px; }
+    .nav-hamburger.open .hb-lines span:nth-child(2) { animation: none; opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open .hb-lines span:nth-child(3) { animation: none; transform: translateY(-7px) rotate(-45deg); width: 22px; }
+
+    /* ── SIGN IN MODAL ── */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999; display: none; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal { background: linear-gradient(135deg, #0f2460, #1a3a8f); border: 1px solid rgba(232,184,75,0.3); border-radius: 16px; padding: 48px; max-width: 420px; width: 90%; position: relative; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: rgba(255,255,255,0.5); font-size: 1.4rem; cursor: pointer; }
+    .modal-close:hover { color: var(--white); }
+    .modal h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; text-align: center; }
+    .modal p { color: rgba(255,255,255,0.6); text-align: center; font-size: 0.85rem; margin-bottom: 32px; }
+    .modal input { width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(232,184,75,0.3); border-radius: 8px; color: var(--white); font-size: 0.9rem; margin-bottom: 14px; outline: none; transition: border 0.2s; }
+    .modal input:focus { border-color: var(--gold); }
+    .modal input::placeholder { color: rgba(255,255,255,0.35); }
+    .modal-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--gold), var(--flame)); color: var(--royal-dark); border: none; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-top: 8px; transition: opacity 0.2s; }
+    .modal-btn:hover { opacity: 0.9; }
+    .modal-divider { text-align: center; color: rgba(255,255,255,0.3); font-size: 0.8rem; margin: 16px 0; }
+
+    /* ── PAGE SYSTEM ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; position: relative;
+      background: linear-gradient(160deg, #050d2e 0%, var(--royal-dark) 40%, #1a3a8f 80%, #0a1f6e 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5vw 60px; overflow: hidden;
+    }
+    .hero-rings { position: absolute; inset: 0; pointer-events: none; }
+    .hero-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(232,184,75,0.08); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: ringPulse 4s ease-in-out infinite; }
+    .hero-ring:nth-child(1){width:400px;height:400px;animation-delay:0s;}
+    .hero-ring:nth-child(2){width:650px;height:650px;animation-delay:0.8s;}
+    .hero-ring:nth-child(3){width:900px;height:900px;animation-delay:1.6s;}
+    .hero-ring:nth-child(4){width:1150px;height:1150px;animation-delay:2.4s;}
+    @keyframes ringPulse { 0%,100%{opacity:0.4;transform:translate(-50%,-50%) scale(1)} 50%{opacity:0.8;transform:translate(-50%,-50%) scale(1.02)} }
+    .hero-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(ellipse, rgba(232,184,75,0.1) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: glowBreath 3s ease-in-out infinite; }
+    @keyframes glowBreath { 0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} }
+    .hero-logo { width: 170px; height: 170px; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 40px rgba(232,184,75,0.5), 0 0 80px rgba(232,184,75,0.2), 0 0 120px rgba(232,184,75,0.1); margin-bottom: 32px; position: relative; z-index: 1; animation: logoPulse 3s ease-in-out infinite; object-fit: cover; }
+    @keyframes logoPulse { 0%,100%{box-shadow:0 0 40px rgba(232,184,75,0.5),0 0 80px rgba(232,184,75,0.2)} 50%{box-shadow:0 0 60px rgba(232,184,75,0.7),0 0 120px rgba(232,184,75,0.35),0 0 160px rgba(232,184,75,0.15)} }
+    .hero-eyebrow { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:16px; position:relative; z-index:1; animation:fadeInUp 1s 0.2s both; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:900; color:var(--white); line-height:1.05; margin-bottom:12px; position:relative; z-index:1; animation:fadeInUp 1s 0.4s both; }
+    .hero-title span { color:var(--gold); font-style:italic; }
+    .hero-subtitle { font-family:'Cinzel',serif; font-size:clamp(0.85rem,1.8vw,1.2rem); color:rgba(255,255,255,0.7); letter-spacing:0.15em; margin-bottom:8px; position:relative; z-index:1; animation:fadeInUp 1s 0.6s both; }
+    .hero-location { font-size:0.85rem; color:var(--sky); letter-spacing:0.1em; margin-bottom:36px; position:relative; z-index:1; animation:fadeInUp 1s 0.7s both; }
+    .hero-verse { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(0.95rem,1.6vw,1.2rem); color:rgba(255,255,255,0.75); max-width:580px; line-height:1.8; margin-bottom:12px; position:relative; z-index:1; animation:fadeInUp 1s 0.8s both; }
+    .hero-verse-ref { font-size:0.78rem; color:var(--gold); letter-spacing:0.12em; margin-bottom:44px; position:relative; z-index:1; animation:fadeInUp 1s 0.9s both; }
+    .hero-buttons { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1; animation:fadeInUp 1s 1s both; }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .btn-primary { background:linear-gradient(135deg,var(--gold),var(--flame)); color:var(--royal-dark); padding:13px 32px; border-radius:6px; font-weight:700; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; cursor:pointer; border:none; box-shadow:0 4px 20px rgba(232,184,75,0.3); }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(232,184,75,0.5); }
+    .btn-outline { border:1px solid rgba(255,255,255,0.35); color:var(--white); padding:13px 32px; border-radius:6px; font-weight:500; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+    .scroll-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; color:rgba(255,255,255,0.35); font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; animation:scrollBounce 2s ease-in-out infinite; }
+    .scroll-hint::before { content:''; display:block; width:1px; height:36px; background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.25)); }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5vw; }
+    .section-label { font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--flame); margin-bottom:12px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; line-height:1.15; margin-bottom:20px; }
+    .divider { width:60px; height:3px; background:linear-gradient(90deg,var(--gold),var(--flame)); margin-bottom:28px; border-radius:2px; }
+
+    /* ── ANIMATE ON SCROLL ── */
+    .aos { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .aos.visible { opacity:1; transform:none; }
+    .aos-delay-1 { transition-delay:0.1s; }
+    .aos-delay-2 { transition-delay:0.2s; }
+    .aos-delay-3 { transition-delay:0.3s; }
+    .aos-delay-4 { transition-delay:0.4s; }
+
+    /* ── WELCOME ── */
+    .welcome { background:var(--off-white); display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .welcome-text p { font-size:0.97rem; line-height:1.85; color:var(--muted); margin-bottom:16px; }
+    .welcome-card { background:var(--white); border-radius:12px; overflow:hidden; box-shadow:0 24px 70px rgba(26,58,143,0.12); }
+    .welcome-card-header { background:linear-gradient(135deg,var(--royal),var(--royal-dark)); padding:36px; text-align:center; position:relative; overflow:hidden; }
+    .welcome-card-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top,rgba(232,184,75,0.12),transparent 60%); }
+    .pastor-logo { width:110px; height:110px; border-radius:50%; border:3px solid var(--gold); margin:0 auto 16px; display:block; position:relative; z-index:1; box-shadow:0 0 24px rgba(232,184,75,0.35); object-fit:cover; }
+    .welcome-card-header h3 { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--white); margin-bottom:4px; position:relative; z-index:1; }
+    .welcome-card-header p { color:var(--gold); font-size:0.77rem; letter-spacing:0.1em; text-transform:uppercase; position:relative; z-index:1; }
+    .pastor-credentials { margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+    .cred-badge { background:rgba(232,184,75,0.18); border:1px solid rgba(232,184,75,0.4); color:var(--gold-light); padding:3px 10px; border-radius:20px; font-size:0.7rem; letter-spacing:0.08em; font-family:'Cinzel',serif; }
+    .welcome-card-body { padding:28px 32px; }
+    .welcome-card-body p { font-style:italic; color:var(--muted); line-height:1.75; font-size:0.92rem; }
+
+    /* ── SERVICES ── */
+    .services { background:var(--white); text-align:center; position:relative; overflow:hidden; border-top:1px solid rgba(201,160,78,0.15); border-bottom:1px solid rgba(201,160,78,0.15); }
+    .services::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 100%,rgba(201,160,78,0.06),transparent 60%); }
+    .services .section-label { color:var(--flame); }
+    .services .section-title { color:var(--text); }
+    .services .divider { margin:0 auto 44px; }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:20px; max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+    .service-card { background:var(--off-white); border:1px solid rgba(201,160,78,0.25); border-radius:10px; padding:28px 18px; transition:all 0.3s; cursor:default; }
+    .service-card:hover { background:var(--white); transform:translateY(-6px); border-color:var(--gold); box-shadow:0 12px 40px rgba(201,160,78,0.15); }
+    .service-icon { font-size:2rem; margin-bottom:14px; }
+    .service-card h3 { font-family:'Playfair Display',serif; color:var(--royal); font-size:0.97rem; margin-bottom:7px; }
+    .service-card p { color:var(--muted); font-size:0.79rem; line-height:1.55; }
+    .service-card .day { color:var(--flame); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; margin-bottom:5px; }
+
+    /* ── BELIEFS ── */
+    .beliefs { background:var(--white); }
+    .beliefs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:28px; margin-top:44px; }
+    .belief-item { padding:28px; border-left:3px solid var(--gold); background:var(--off-white); border-radius:0 10px 10px 0; transition:all 0.3s; }
+    .belief-item:hover { border-color:var(--flame); transform:translateX(4px); box-shadow:4px 0 24px rgba(232,120,32,0.1); }
+    .belief-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:rgba(26,58,143,0.1); line-height:1; margin-bottom:10px; }
+    .belief-item h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--royal); margin-bottom:9px; }
+    .belief-item p { font-size:0.86rem; color:var(--muted); line-height:1.7; }
+
+    /* ── MINISTRIES ── */
+    .ministries { background:var(--off-white); text-align:center; }
+    .ministries .divider { margin:0 auto 16px; }
+    .ministries-lead { font-size:0.97rem; color:var(--muted); max-width:540px; margin:0 auto 44px; line-height:1.75; }
+    .min-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:18px; }
+    .min-card { background:var(--white); border-radius:10px; padding:28px 18px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all 0.3s; }
+    .min-card:hover { box-shadow:0 14px 44px rgba(26,58,143,0.14); transform:translateY(-5px); }
+    .min-icon { font-size:2rem; margin-bottom:14px; }
+    .min-card h3 { font-family:'Playfair Display',serif; font-size:0.97rem; color:var(--royal); margin-bottom:7px; }
+    .min-card p { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+
+    /* ── MEMBERS PAGE ── */
+    .members-hero {
+      min-height:55vh; background:linear-gradient(155deg,#050d2e,#0f2460,#1a3a8f);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:120px 5vw 60px; position:relative; overflow:hidden;
+    }
+    .members-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50%,rgba(232,184,75,0.08),transparent 65%); }
+    .members-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,4rem); color:var(--white); font-weight:900; position:relative; z-index:1; margin-bottom:12px; }
+    .members-hero h1 span { color:var(--gold); font-style:italic; }
+    .members-hero p { color:rgba(255,255,255,0.65); font-size:1rem; max-width:520px; position:relative; z-index:1; line-height:1.7; }
+    .members-section { background:var(--off-white); padding:80px 5vw; }
+    .members-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:32px; margin-top:48px; }
+    .member-card { background:var(--white); border-radius:14px; overflow:hidden; box-shadow:0 8px 32px rgba(26,58,143,0.1); transition:all 0.3s; }
+    .member-card:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(26,58,143,0.18); }
+    .member-card-header { background:linear-gradient(135deg,var(--royal),var(--royal-dark)); padding:36px 24px 28px; text-align:center; position:relative; overflow:hidden; }
+    .member-card-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top,rgba(232,184,75,0.1),transparent 60%); }
+    .member-photo-placeholder { width:110px; height:110px; border-radius:50%; border:3px solid var(--gold); margin:0 auto 16px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.08); position:relative; z-index:1; overflow:hidden; }
+    .member-photo-placeholder img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .member-photo-placeholder .photo-empty { display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .member-photo-placeholder .photo-empty span { font-size:2rem; opacity:0.5; }
+    .member-photo-placeholder .photo-empty p { font-size:0.6rem; color:rgba(255,255,255,0.4); text-align:center; }
+    .member-card-header h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--white); margin-bottom:4px; position:relative; z-index:1; }
+    .member-card-header .member-role { color:var(--gold); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; position:relative; z-index:1; }
+    .member-creds { margin-top:10px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+    .member-card-body { padding:24px; }
+    .member-card-body p { font-size:0.87rem; color:var(--muted); line-height:1.7; }
+    .member-detail { display:flex; align-items:center; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--off-white); }
+    .member-detail span { font-size:0.8rem; color:var(--muted); }
+    .member-detail strong { color:var(--royal); font-size:0.8rem; }
+    .member-badge-senior { background:linear-gradient(135deg,var(--gold),var(--flame)); color:var(--royal-dark) !important; padding:5px 14px; border-radius:20px; font-size:0.75rem; font-weight:700; display:inline-block; margin-top:8px; }
+
+    /* ── SHOP PAGE ── */
+    .shop-hero {
+      min-height:50vh; background:linear-gradient(155deg,#1a0a30,#0a1840,#0f2460);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:120px 5vw 60px; position:relative; overflow:hidden;
+    }
+    .shop-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50%,rgba(232,120,32,0.1),transparent 60%); }
+    .shop-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,4rem); color:var(--white); font-weight:900; position:relative; z-index:1; margin-bottom:12px; }
+    .shop-hero h1 span { color:var(--gold); font-style:italic; }
+    .shop-hero p { color:rgba(255,255,255,0.6); font-size:1rem; max-width:500px; position:relative; z-index:1; line-height:1.7; }
+    .shop-section { background:var(--off-white); padding:80px 5vw; }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:32px; margin-top:48px; }
+    .product-card { background:var(--white); border-radius:14px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.08); transition:all 0.3s; }
+    .product-card:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(26,58,143,0.15); }
+    .product-img { width:100%; height:280px; object-fit:cover; display:block; transition:transform 0.4s; }
+    .product-card:hover .product-img { transform:scale(1.04); }
+    .product-img-wrap { overflow:hidden; position:relative; }
+    .product-badge { position:absolute; top:16px; left:16px; background:var(--flame); color:var(--white); padding:4px 12px; border-radius:20px; font-size:0.72rem; font-weight:700; letter-spacing:0.05em; }
+    .product-body { padding:24px; }
+    .product-body h3 { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--text); margin-bottom:8px; line-height:1.4; }
+    .product-body p { font-size:0.85rem; color:var(--muted); line-height:1.65; margin-bottom:16px; }
+    .product-footer { display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid var(--off-white); }
+    .product-price { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--royal); }
+    .product-price span { font-size:0.85rem; color:var(--muted); font-family:'Inter',sans-serif; font-weight:400; }
+    .btn-buy { background:linear-gradient(135deg,var(--gold),var(--flame)); color:var(--royal-dark); border:none; padding:10px 22px; border-radius:6px; font-weight:700; font-size:0.82rem; cursor:pointer; transition:all 0.2s; }
+    .btn-buy:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(232,120,32,0.35); }
+
+    /* ── LOCATION ── */
+    .location { background:var(--royal-dark); display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; position:relative; overflow:hidden; }
+    .location::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at right,rgba(232,184,75,0.05),transparent 60%); }
+    .location .section-label { color:var(--gold-light); }
+    .location .section-title { color:var(--white); }
+    .location-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:26px; }
+    .loc-icon { width:42px; height:42px; background:rgba(232,184,75,0.12); border:1px solid rgba(232,184,75,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; transition:all 0.2s; }
+    .location-item:hover .loc-icon { background:rgba(232,184,75,0.22); transform:scale(1.05); }
+    .loc-text h4 { color:var(--gold); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px; }
+    .loc-text p { color:rgba(255,255,255,0.72); font-size:0.88rem; line-height:1.6; }
+    .loc-text a { color:var(--gold); text-decoration:none; }
+    .map-embed { border-radius:12px; overflow:hidden; aspect-ratio:4/3; background:rgba(255,255,255,0.04); border:1px solid rgba(232,184,75,0.18); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; }
+    .map-embed span { color:rgba(255,255,255,0.4); font-size:2.5rem; }
+    .map-embed p { color:rgba(255,255,255,0.35); font-size:0.8rem; text-align:center; }
+
+    /* ── PRAYER BANNER ── */
+    .prayer-banner { background:linear-gradient(135deg,var(--flame) 0%,#c45a00 100%); text-align:center; padding:70px 5vw; position:relative; overflow:hidden; }
+    .prayer-banner::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(255,255,255,0.08),transparent 65%); }
+    .prayer-banner h2 { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.4rem); color:var(--white); margin-bottom:12px; position:relative; z-index:1; }
+    .prayer-banner p { color:rgba(255,255,255,0.85); margin-bottom:6px; font-size:1rem; position:relative; z-index:1; }
+    .prayer-banner .phone-cta { font-size:1.5rem; font-weight:700; color:var(--white); letter-spacing:0.05em; margin:14px 0 28px; display:block; position:relative; z-index:1; }
+    .btn-white { background:var(--white); color:var(--flame); padding:14px 40px; border-radius:6px; font-weight:700; font-size:0.85rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; transition:all 0.2s; display:inline-block; position:relative; z-index:1; }
+    .btn-white:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ── BRANCH HEROES ── */
+    .branch-hero { min-height:55vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 5vw 60px; position:relative; overflow:hidden; }
+    .branch-hero-kana { background:linear-gradient(155deg,#071a07,#0e2b10,#0a1f0c); }
+    .branch-hero-sls { background:linear-gradient(155deg,#0a0a1a,#1a0a30,#0f1840); }
+    .branch-hero::before { content:''; position:absolute; inset:0; pointer-events:none; }
+    .branch-hero-kana::before { background:radial-gradient(ellipse at 50% 60%,rgba(46,125,50,0.18),transparent 60%); }
+    .branch-hero-sls::before { background:radial-gradient(ellipse at 50% 60%,rgba(232,120,32,0.12),transparent 60%); }
+    .branch-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 18px; border-radius:30px; font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:22px; position:relative; z-index:1; }
+    .badge-kana { background:rgba(76,175,80,0.12); border:1px solid rgba(76,175,80,0.4); color:var(--green-light); }
+    .badge-sls { background:rgba(232,184,75,0.12); border:1px solid rgba(232,184,75,0.4); color:var(--gold); }
+    .branch-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,4rem); font-weight:900; color:var(--white); line-height:1.1; margin-bottom:14px; position:relative; z-index:1; }
+    .branch-hero p { color:rgba(255,255,255,0.6); font-size:0.97rem; max-width:520px; line-height:1.7; position:relative; z-index:1; }
+    .main-church-tag { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,var(--gold),var(--flame)); color:var(--royal-dark); padding:5px 16px; border-radius:20px; font-weight:700; font-size:0.75rem; letter-spacing:0.06em; margin-top:16px; position:relative; z-index:1; }
+
+    /* ── SCHEDULE ── */
+    .branch-schedule { background:var(--off-white); padding:80px 5vw; }
+    .schedule-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; margin-top:44px; }
+    .schedule-card { background:var(--white); border-radius:12px; overflow:hidden; box-shadow:0 6px 28px rgba(0,0,0,0.07); transition:all 0.3s; }
+    .schedule-card:hover { transform:translateY(-5px); box-shadow:0 18px 50px rgba(26,58,143,0.14); }
+    .schedule-card-top { padding:26px 26px 18px; display:flex; align-items:flex-start; gap:14px; }
+    .day-badge { color:var(--gold); font-family:'Cinzel',serif; font-size:0.66rem; letter-spacing:0.14em; text-transform:uppercase; padding:5px 11px; border-radius:6px; white-space:nowrap; flex-shrink:0; margin-top:3px; }
+    .day-badge-royal { background:linear-gradient(135deg,var(--royal),var(--royal-dark)); }
+    .day-badge-green { background:linear-gradient(135deg,var(--green),#1b5e20); }
+    .sc-info h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--text); margin-bottom:4px; }
+    .sc-info p { font-size:0.8rem; color:var(--muted); line-height:1.5; }
+    .schedule-card-bottom { border-top:1px solid var(--off-white); padding:14px 26px; display:flex; align-items:center; justify-content:space-between; }
+    .sc-time { font-size:0.97rem; font-weight:700; color:var(--royal); display:flex; align-items:center; gap:7px; }
+    .sc-tag { font-size:0.7rem; letter-spacing:0.07em; text-transform:uppercase; font-weight:600; padding:3px 10px; border-radius:20px; }
+    .sc-tag.sunday { background:rgba(232,184,75,0.14); color:var(--flame); }
+    .sc-tag.weekday { background:rgba(91,163,208,0.14); color:var(--sky); }
+    .sc-tag.special { background:rgba(232,120,32,0.14); color:var(--flame); }
+    .sc-tag.allnight { background:rgba(100,40,200,0.14); color:#9c6fe0; }
+
+    /* ── YOUTUBE ── */
+    .youtube-section { background:#0a0a0a; padding:80px 5vw; }
+    .youtube-section .section-label { color:#ff4444; }
+    .youtube-section .section-title { color:var(--white); }
+    .yt-channel-banner { background:linear-gradient(135deg,#1a1a1a,#2a1a0a); border:1px solid rgba(255,68,68,0.28); border-radius:12px; padding:28px; display:flex; align-items:center; gap:22px; margin-bottom:44px; }
+    .yt-channel-logo { width:76px; height:76px; border-radius:50%; border:3px solid #ff4444; flex-shrink:0; object-fit:cover; }
+    .yt-channel-info h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.35rem; margin-bottom:5px; }
+    .yt-channel-info p { color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:12px; }
+    .yt-subscribe-btn { display:inline-flex; align-items:center; gap:8px; background:#ff0000; color:var(--white); padding:9px 22px; border-radius:22px; font-weight:700; font-size:0.8rem; text-decoration:none; transition:all 0.2s; }
+    .yt-subscribe-btn:hover { background:#cc0000; transform:translateY(-2px); }
+    .yt-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+    .yt-tab { padding:7px 18px; border-radius:22px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.55); background:transparent; transition:all 0.2s; }
+    .yt-tab.active, .yt-tab:hover { background:#ff4444; border-color:#ff4444; color:var(--white); }
+    .yt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; }
+    .yt-grid.shorts-grid { grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); }
+    .yt-card { background:#181818; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.07); transition:all 0.3s; cursor:pointer; text-decoration:none; display:block; }
+    .yt-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(255,68,68,0.14); }
+    .yt-thumb { position:relative; aspect-ratio:16/9; background:#111; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .yt-thumb.shorts-thumb { aspect-ratio:9/16; }
+    .yt-play-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.28); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.2s; }
+    .yt-card:hover .yt-play-overlay { opacity:1; }
+    .yt-play-btn { width:52px; height:52px; background:#ff0000; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    .yt-play-btn::after { content:''; width:0; height:0; border-top:9px solid transparent; border-bottom:9px solid transparent; border-left:16px solid white; margin-left:4px; }
+    .yt-card-body { padding:14px; }
+    .yt-card-title { font-size:0.87rem; font-weight:600; color:var(--white); line-height:1.4; margin-bottom:7px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .yt-card-meta { font-size:0.73rem; color:rgba(255,255,255,0.38); }
+
+    /* ── CONTACT CARDS ── */
+    .branch-contact { padding:80px 5vw; background:linear-gradient(135deg,var(--royal-dark),#1a1a40); }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:28px; margin-top:44px; }
+    .contact-card { background:rgba(255,255,255,0.05); border:1px solid rgba(232,184,75,0.18); border-radius:12px; padding:28px; text-align:center; transition:all 0.3s; }
+    .contact-card:hover { background:rgba(255,255,255,0.09); transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,0.2); }
+    .contact-card .cc-icon { font-size:2.2rem; margin-bottom:14px; }
+    .contact-card h3 { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.05rem; margin-bottom:7px; }
+    .contact-card p { color:rgba(255,255,255,0.62); font-size:0.85rem; line-height:1.6; }
+    .contact-card a { color:var(--gold); text-decoration:none; font-weight:600; }
+
+    /* ── FOOTER ── */
+    footer { background:#06101e; padding:56px 5vw 28px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:52px; padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .footer-logo { display:flex; align-items:center; gap:11px; margin-bottom:18px; }
+    .footer-logo img { width:52px; height:52px; border-radius:50%; border:2px solid var(--gold); object-fit:cover; }
+    .footer-logo-text { font-family:'Cinzel',serif; font-size:0.8rem; color:var(--gold); line-height:1.3; }
+    .footer-brand p { color:rgba(255,255,255,0.38); font-size:0.83rem; line-height:1.75; max-width:275px; }
+    .footer-col h4 { font-family:'Cinzel',serif; font-size:0.67rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:18px; }
+    .footer-col ul { list-style:none; }
+    .footer-col li { margin-bottom:9px; }
+    .footer-col li a, .footer-col p { color:rgba(255,255,255,0.42); text-decoration:none; font-size:0.83rem; line-height:1.8; transition:color 0.2s; }
+    .footer-col li a:hover { color:var(--gold); }
+    .footer-bottom { padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .footer-bottom p { color:rgba(255,255,255,0.22); font-size:0.75rem; }
+    .social-links { display:flex; gap:12px; }
+    .social-links a { width:34px; height:34px; border:1px solid rgba(255,255,255,0.12); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.38); text-decoration:none; font-size:0.82rem; transition:all 0.2s; }
+    .social-links a:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ── TOAST ── */
+    .toast { position:fixed; bottom:28px; right:28px; background:linear-gradient(135deg,var(--royal),var(--royal-dark)); border:1px solid rgba(232,184,75,0.3); border-radius:10px; padding:16px 22px; color:var(--white); font-size:0.88rem; z-index:9999; transform:translateX(120%); transition:transform 0.4s cubic-bezier(0.16,1,0.3,1); box-shadow:0 10px 40px rgba(0,0,0,0.3); max-width:280px; }
+    .toast.show { transform:translateX(0); }
+    .toast strong { color:var(--gold); display:block; margin-bottom:3px; }
+
+    /* ── RESPONSIVE ── */
+    .nav-hamburger {
+      display: none; position: relative;
+      width: 46px; height: 46px; background: rgba(232,184,75,0.08);
+      border: 1.5px solid rgba(232,184,75,0.35); border-radius: 10px;
+      cursor: pointer; align-items: center; justify-content: center;
+      transition: background 0.3s, border-color 0.3s, transform 0.5s cubic-bezier(0.23,1,0.32,1);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .nav-hamburger:hover { background: rgba(232,184,75,0.16); border-color: var(--gold); }
+    .nav-hamburger::before {
+      content: ''; position: absolute; inset: 0; border-radius: 10px;
+      background: radial-gradient(circle, rgba(232,184,75,0.25) 0%, transparent 70%);
+      opacity: 0; transform: scale(0); transition: opacity 0.4s, transform 0.5s;
+    }
+    .nav-hamburger:hover::before { opacity: 1; transform: scale(1); }
+    .hb-lines { display: flex; flex-direction: column; gap: 5px; z-index: 1; }
+    .hb-lines span {
+      display: block; height: 2px; background: var(--gold); border-radius: 2px;
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease, width 0.4s ease;
+    }
+    .hb-lines span:nth-child(1) { width: 22px; animation: line1Float 2.5s ease-in-out infinite; }
+    .hb-lines span:nth-child(2) { width: 16px; animation: line2Float 2.5s ease-in-out infinite 0.3s; }
+    .hb-lines span:nth-child(3) { width: 22px; animation: line3Float 2.5s ease-in-out infinite 0.6s; }
+    @keyframes line1Float { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(2px) scaleX(0.85)} }
+    @keyframes line2Float { 0%,100%{transform:translateX(0);width:16px} 50%{transform:translateX(-2px);width:20px} }
+    @keyframes line3Float { 0%,100%{transform:translateX(0) scaleX(1)} 50%{transform:translateX(2px) scaleX(0.85)} }
+    .nav-hamburger.open { background: rgba(232,184,75,0.18); border-color: var(--gold); transform: rotate(360deg); }
+    .nav-hamburger.open .hb-lines span:nth-child(1) { animation: none; transform: translateY(7px) rotate(45deg); width: 22px; }
+    .nav-hamburger.open .hb-lines span:nth-child(2) { animation: none; opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open .hb-lines span:nth-child(3) { animation: none; transform: translateY(-7px) rotate(-45deg); width: 22px; }
+
+    @media (max-width:900px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display:none; position:absolute; top:64px; left:0; right:0; background:rgba(10,20,70,0.98); flex-direction:column; align-items:stretch; padding:10px; gap:0; border-bottom:1px solid rgba(232,184,75,0.3); max-height:80vh; overflow-y:auto; }
+      .nav-links.open { display:flex; animation:fadeDown 0.25s ease; }
+      .nav-links > li { width:100%; }
+      .nav-links > li > a, .nav-links > li > button { width:100%; justify-content:flex-start; }
+      .nav-dropdown { position:static; display:none !important; min-width:auto; background:rgba(255,255,255,0.03); margin:4px 0 4px 12px; }
+      .nav-links > li.dd-open .nav-dropdown { display:block !important; }
+      .nav-links > li:hover .nav-dropdown { display:none; }
+      .nav-links > li.dd-open:hover .nav-dropdown { display:block !important; }
+      .welcome, .location { grid-template-columns:1fr; gap:36px; }
+      .footer-top { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .yt-channel-banner { flex-direction:column; text-align:center; }
+    }
+    @media (max-width:540px) {
+      .yt-grid { grid-template-columns:1fr 1fr; }
+      .yt-grid.shorts-grid { grid-template-columns:repeat(2,1fr); }
+      .hero-logo { width:130px; height:130px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- Sign In Modal -->
+<div class="modal-overlay" id="signinModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Welcome Back</h2>
+    <p>Sign in to your Open Door Church member account</p>
+    <input type="email" placeholder="Email address"/>
+    <input type="password" placeholder="Password"/>
+    <button class="modal-btn" onclick="handleSignIn()">Sign In</button>
+    <div class="modal-divider">— or —</div>
+    <button class="modal-btn" style="background:rgba(255,255,255,0.08);color:var(--white);margin-top:0;" onclick="closeModal()">Request New Account</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <div class="nav-left">
+      <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Menu">
+        <div class="hb-lines"><span></span><span></span><span></span></div>
+      </button>
+      <a class="nav-logo" href="#" onclick="showPage('main');return false;">
+        <img src="/mnt/user-data/uploads/1000106989.jpg" alt="Open Door Church Ministries Logo"/>
+        <div class="nav-logo-text">Open Door Church<br>Ministries · Arani</div>
+      </a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><button onclick="toggleDropdown(this)">About ▾</button><div class="nav-dropdown"><a href="#welcome" onclick="showPage('main')">Our Story</a><a href="#beliefs" onclick="showPage('main')">What We Believe</a><a href="#" onclick="showPage('members');return false;">Church Members</a></div></li>
+      <li><button onclick="toggleDropdown(this)">Branches ▾</button><div class="nav-dropdown"><a href="#" onclick="showPage('kana');return false;" style="color:var(--green-light);">⛪ Kanamangalam (Main)</a><a href="#" onclick="showPage('sls');return false;" style="color:var(--gold);">🏛 SLS Mill (Sub)</a><a href="#" onclick="showPage('main');return false;">✦ Arani</a></div></li>
+      <li><a href="#welcome" onclick="showPage('main')">Services</a></li>
+      <li><a href="#ministries" onclick="showPage('main')">Ministries</a></li>
+      <li><a href="#" onclick="showPage('members');return false;">Members</a></li>
+      <li><a href="#" onclick="showPage('shop');return false;">🛍 Shop</a></li>
+      <li><button onclick="toggleDropdown(this)">Media ▾</button><div class="nav-dropdown"><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank">▶ YouTube Channel</a><a href="#" onclick="showPage('sls');setTimeout(()=>document.getElementById('youtube-sls').scrollIntoView({behavior:'smooth'}),300);return false;">Videos & Shorts</a></div></li>
+      <li><a href="#location" onclick="showPage('main')">Location</a></li>
+      <li><a href="#" onclick="showPage('kana');return false;" class="nav-kana">Kanamangalam</a></li>
+      <li><a href="#" onclick="showPage('sls');return false;" class="nav-special">SLS.MILL</a></li>
+      <li><a href="#prayer" onclick="showPage('main')" class="btn-primary" style="padding:7px 14px;font-size:0.72rem;">Prayer</a></li>
+      <li><button onclick="openModal()" class="nav-signin">Sign In</button></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN PAGE ═══════════════ -->
+<div id="page-main" class="page active">
+
+  <section class="hero">
+    <div class="hero-rings"><div class="hero-ring"></div><div class="hero-ring"></div><div class="hero-ring"></div><div class="hero-ring"></div></div>
+    <div class="hero-glow"></div>
+    <img src="/mnt/user-data/uploads/1000106989.jpg" alt="Open Door Church Ministries" class="hero-logo"/>
+    <p class="hero-eyebrow">Open Door Church Ministries · Tamil Nadu, India</p>
+    <h1 class="hero-title">Welcome to<br><span>Open Door</span><br>Church — Arani</h1>
+    <p class="hero-subtitle">Total Transformation · Tamil Nadu · India</p>
+    <p class="hero-location">📍 Arani, Tiruvannamalai District, Tamil Nadu</p>
+    <p class="hero-verse">"I am the door. If anyone enters by Me, he will be saved, and will go in and out and find pasture."</p>
+    <p class="hero-verse-ref">— John 10:9</p>
+    <div class="hero-buttons">
+      <a href="#welcome" class="btn-primary">Plan Your Visit</a>
+      <a href="#welcome" class="btn-outline">Learn More</a>
+      <a href="#" onclick="showPage('shop');return false;" class="btn-outline" style="border-color:var(--gold);color:var(--gold);">🛍 Church Shop</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- WELCOME -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-text aos">
+      <p class="section-label">Our Church</p>
+      <h2 class="section-title">A Place of Grace,<br>Hope & New Life</h2>
+      <div class="divider"></div>
+      <p>Open Door Church Ministries in Arani is a Spirit-filled congregation committed to bringing the love of Jesus Christ to every family and community. We believe every door that God opens is an invitation to a life of purpose and transformation.</p>
+      <p>Whether you are taking your first steps of faith or have walked with God for many years, you will find a warm, welcoming home here. We gather to worship, to learn from the Word, and to serve one another in love.</p>
+      <p>We are part of Open Door Church Ministries, Tamil Nadu — a movement reaching every corner of our state and beyond with the Gospel of Jesus Christ.</p>
+      <a href="#location" class="btn-primary" style="display:inline-block;margin-top:22px;">Join Us This Sunday</a>
+    </div>
+    <div class="welcome-card aos aos-delay-2">
+      <div class="welcome-card-header">
+        <div class="pastor-logo" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);font-size:2.5rem;">👤</div>
+        <h3>Pastor KCJ Michael Raj</h3>
+        <p>Senior Pastor · Open Door Church, Arani</p>
+        <div class="pastor-credentials"><span class="cred-badge">D.E.E.E</span><span class="cred-badge">B.Th</span></div>
+      </div>
+      <div class="welcome-card-body">
+        <p>"God's door is always open — to every soul that seeks Him with a sincere heart. At Open Door Church Arani, we believe in the transforming power of the Holy Spirit to restore, renew, and raise every life to its God-given destiny. Come as you are. You are welcome here."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label">Come &amp; Worship With Us</p>
+    <h2 class="section-title">Service Times</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card aos"><div class="service-icon">🙏</div><p class="day">Sunday</p><h3>Sunday Worship Service</h3><p>Come together in praise, prayer and the preaching of God's Word</p></div>
+      <div class="service-card aos aos-delay-1"><div class="service-icon">📖</div><p class="day">Wednesday</p><h3>Bible Study</h3><p>Midweek deep dive into Scripture — growing in knowledge and grace</p></div>
+      <div class="service-card aos aos-delay-2"><div class="service-icon">🕊️</div><p class="day">Thursday</p><h3>Sisters' Prayer</h3><p>A dedicated prayer gathering for the women of the church</p></div>
+      <div class="service-card aos aos-delay-3"><div class="service-icon">⚡</div><p class="day">Saturday</p><h3>Fasting Prayer</h3><p>Seeking God through fasting and fervent intercession</p></div>
+      <div class="service-card aos aos-delay-4"><div class="service-icon">🌙</div><p class="day">Saturday Eve</p><h3>Evening Prayer</h3><p>Closing the week in worship and preparing hearts for Sunday</p></div>
+    </div>
+  </section>
+
+  <!-- BELIEFS -->
+  <section class="beliefs" id="beliefs">
+    <p class="section-label">What We Believe</p>
+    <h2 class="section-title">Our Core Beliefs</h2>
+    <div class="divider"></div>
+    <div class="beliefs-grid">
+      <div class="belief-item aos"><div class="belief-num">01</div><h3>The Holy Scripture</h3><p>We believe the Bible is the inspired, infallible Word of God — the final authority for all matters of faith and life.</p></div>
+      <div class="belief-item aos aos-delay-1"><div class="belief-num">02</div><h3>Salvation by Grace</h3><p>We believe salvation is a free gift through faith in Jesus Christ alone — not by works, but by God's amazing grace.</p></div>
+      <div class="belief-item aos aos-delay-2"><div class="belief-num">03</div><h3>The Holy Trinity</h3><p>We believe in one God eternally existing in three persons: Father, Son, and Holy Spirit — co-equal and co-eternal.</p></div>
+      <div class="belief-item aos aos-delay-3"><div class="belief-num">04</div><h3>The Power of Prayer</h3><p>We are a house of prayer that trusts in God's power to heal, restore, and transform lives.</p></div>
+      <div class="belief-item aos"><div class="belief-num">05</div><h3>The Great Commission</h3><p>We are called to go and make disciples of all nations — sharing the Gospel across Tamil Nadu and beyond.</p></div>
+      <div class="belief-item aos aos-delay-1"><div class="belief-num">06</div><h3>The Holy Spirit</h3><p>We believe in the present ministry of the Holy Spirit — empowering believers with gifts, boldness, and fruit.</p></div>
+    </div>
+  </section>
+
+  <!-- MINISTRIES -->
+  <section class="ministries" id="ministries">
+    <p class="section-label">Serving the Body</p>
+    <h2 class="section-title">Our Ministries</h2>
+    <div class="divider"></div>
+    <p class="ministries-lead">Every ministry exists to equip, encourage, and empower every member to live fully for Christ.</p>
+    <div class="min-grid">
+      <div class="min-card aos"><div class="min-icon">👨‍👩‍👧‍👦</div><h3>Family Ministry</h3><p>Strengthening homes with the Word of God and godly counsel for every season of family life.</p></div>
+      <div class="min-card aos aos-delay-1"><div class="min-icon">🎶</div><h3>Worship Ministry</h3><p>Leading the congregation into God's presence through Spirit-filled praise and worship.</p></div>
+      <div class="min-card aos aos-delay-2"><div class="min-icon">👧</div><h3>Children's Ministry</h3><p>Planting seeds of faith in the hearts of children through biblical teaching and prayer.</p></div>
+      <div class="min-card aos aos-delay-3"><div class="min-icon">🧑‍🤝‍🧑</div><h3>Youth Ministry</h3><p>Raising a generation of bold, Spirit-filled young people who love God and impact society.</p></div>
+      <div class="min-card aos"><div class="min-icon">🙋‍♀️</div><h3>Women's Ministry</h3><p>Empowering sisters in Christ through prayer, fellowship, and the study of God's Word.</p></div>
+      <div class="min-card aos aos-delay-1"><div class="min-icon">🌍</div><h3>Outreach Ministry</h3><p>Taking the Gospel to unreached communities across Tiruvannamalai District and Tamil Nadu.</p></div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="location">
+    <div class="aos">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Visit Our Church</h2>
+      <div class="divider"></div>
+      <div class="location-item"><div class="loc-icon">📍</div><div class="loc-text"><h4>Address</h4><p>Open Door Church Ministries<br>Arani, Tiruvannamalai District<br>Tamil Nadu, India</p></div></div>
+      <div class="location-item"><div class="loc-icon">📞</div><div class="loc-text"><h4>Prayer Request Line</h4><p><a href="tel:7667673102">+91 76676 73102</a></p></div></div>
+      <div class="location-item"><div class="loc-icon">▶️</div><div class="loc-text"><h4>YouTube</h4><p><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank">@kcjmichaelraj</a></p></div></div>
+    </div>
+    <div class="map-embed aos aos-delay-2"><span>🗺️</span><p>Arani, Tiruvannamalai District<br>Tamil Nadu, India</p></div>
+  </section>
+
+  <!-- PRAYER -->
+  <section class="prayer-banner" id="prayer">
+    <h2>Need Prayer? We're Here For You.</h2>
+    <p>Send us your prayer request and our pastoral team will lift you up before God.</p>
+    <span class="phone-cta">📞 76676 73102</span>
+    <br/><a href="tel:7667673102" class="btn-white">Call For Prayer</a>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="footer-logo"><img src="/mnt/user-data/uploads/1000106989.jpg" alt="Logo"/><div class="footer-logo-text">Open Door Church<br>Ministries · Arani</div></div><p>A Spirit-filled congregation committed to Total Transformation through the Gospel of Jesus Christ.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#welcome">About Us</a></li><li><a href="#ministries">Ministries</a></li><li><a href="#" onclick="showPage('members');return false;">Members</a></li><li><a href="#" onclick="showPage('shop');return false;">Shop</a></li><li><a href="#" onclick="showPage('kana');return false;">Kanamangalam</a></li><li><a href="#" onclick="showPage('sls');return false;">SLS.MILL</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><p>📍 Arani, Tamil Nadu<br>📞 <a href="tel:7667673102" style="color:var(--gold);">76676 73102</a><br>▶️ <a href="https://youtube.com/@kcjmichaelraj" target="_blank" style="color:var(--gold);">YouTube</a></p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Open Door Church Ministries, Arani. All rights reserved.</p><div class="social-links"><a href="https://youtube.com/@kcjmichaelraj" target="_blank">▶</a><a href="tel:7667673102">📞</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════ MEMBERS PAGE ═══════════════ -->
+<div id="page-members" class="page">
+  <div class="members-hero">
+    <div style="background:rgba(232,184,75,0.12);border:1px solid rgba(232,184,75,0.35);color:var(--gold);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;padding:6px 18px;border-radius:30px;margin-bottom:20px;position:relative;z-index:1;">✦ Open Door Church Ministries ✦</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);color:var(--white);font-weight:900;margin-bottom:12px;position:relative;z-index:1;">Our <span style="color:var(--gold);font-style:italic;">Church</span> Family</h1>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.97rem;max-width:500px;line-height:1.7;position:relative;z-index:1;">Meet the dedicated pastors, leaders and members who serve Open Door Church Ministries with faith and love.</p>
+  </div>
+  <section class="members-section">
+    <p class="section-label">Pastoral Leadership</p>
+    <h2 class="section-title">Church Leadership</h2>
+    <div class="divider"></div>
+    <div class="members-grid">
+      <div class="member-card aos">
+        <div class="member-card-header">
+          <div class="member-photo-placeholder"><div class="photo-empty"><span>👤</span><p>Photo<br>Coming Soon</p></div></div>
+          <h3>Pastor KCJ Michael Raj</h3><div class="member-role">Senior Pastor</div>
+          <div class="member-creds"><span class="cred-badge">D.E.E.E</span><span class="cred-badge">B.Th</span></div>
+          <div class="member-badge-senior">⭐ Senior Pastor</div>
+        </div>
+        <div class="member-card-body"><p>Founding and Senior Pastor of Open Door Church Ministries. A man of prayer, the Word, and the Spirit — leading the congregation with vision, faith and devoted care across Tamil Nadu.</p><div class="member-detail"><span>📍</span><strong>Arani & Kanamangalam</strong></div><div class="member-detail"><span>📞</span><a href="tel:7667673102" style="color:var(--royal);font-size:0.8rem;font-weight:600;">76676 73102</a></div></div>
+      </div>
+      <div class="member-card aos aos-delay-1">
+        <div class="member-card-header"><h3>Pastor Andrew</h3><div class="member-role">Assistant Pastor</div></div>
+        <div class="member-card-body"><p>Our dedicated Assistant Pastor supports the Senior Pastor in shepherding the flock, leading services, and ministering to the congregation with the love of Christ.</p><div class="member-detail"><span>🏛</span><strong>Kanamangalam Church</strong></div></div>
+      </div>
+      <div class="member-card aos aos-delay-2">
+        <div class="member-card-header"><h3>Pastor Paul Kirubagaran</h3><div class="member-role">Assistant Pastor</div></div>
+        <div class="member-card-body"><p>Serving alongside the pastoral team, Pastor Paul Kirubagaran ministers the Word and supports the congregation with faithful pastoral care.</p><div class="member-detail"><span>🏛</span><strong>Arani Church</strong></div></div>
+      </div>
+      <div class="member-card aos aos-delay-2">
+        <div class="member-card-header"><h3>Church Leader</h3><div class="member-role">Branch Leader · Kanamangalam</div></div>
+        <div class="member-card-body"><p>Serving as the branch leader of the Kanamangalam main church — faithfully shepherding the congregation and overseeing all weekly services and prayer gatherings.</p><div class="member-detail"><span>📍</span><strong>Kanamangalam (Main Church)</strong></div></div>
+      </div>
+      <div class="member-card aos aos-delay-3">
+        <div class="member-card-header"><h3>Church Leader</h3><div class="member-role">Branch Leader · SLS Mill</div></div>
+        <div class="member-card-body"><p>Leading the SLS Mill sub-church congregation in worship, the Word, and prayer. Committed to building a strong and growing community of faith in the SLS Mill area.</p><div class="member-detail"><span>📍</span><strong>SLS Mill (Sub Church)</strong></div></div>
+      </div>
+      <div class="member-card aos">
+        <div class="member-card-header"><h3>Caleb R.</h3><div class="member-role">Worship Leader</div></div>
+        <div class="member-card-body"><p>Leading the congregation into the presence of God through anointed praise and worship every service.</p><div class="member-detail"><span>🎵</span><strong>Worship Ministry</strong></div></div>
+      </div>
+      <div class="member-card aos aos-delay-1">
+        <div class="member-card-header"><div class="member-photo-placeholder"><div class="photo-empty"><span>📜</span><p>Photo<br>Coming Soon</p></div></div><h3>Elijha Rajendran</h3><div class="member-role">Church Elder</div></div>
+        <div class="member-card-body"><p>A respected elder of the church, providing wise counsel, godly oversight, and steady support to the pastoral team and congregation.</p><div class="member-detail"><span>📜</span><strong>Church Eldership</strong></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="prayer-banner"><h2>Want to Serve in Ministry?</h2><p>We are always looking for dedicated members to join our ministry teams.</p><span class="phone-cta">📞 76676 73102</span><br/><a href="tel:7667673102" class="btn-white">Contact Us Today</a></section>
+  <footer><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><img src="/mnt/user-data/uploads/1000106989.jpg" alt="Logo"/><div class="footer-logo-text">Open Door Church<br>Ministries · Arani</div></div><p>Spirit-filled · Prayer-driven · Word-centred</p></div><div class="footer-col"><h4>Navigation</h4><ul><li><a href="#" onclick="showPage('main');return false;">Home</a></li><li><a href="#" onclick="showPage('shop');return false;">Shop</a></li><li><a href="#" onclick="showPage('kana');return false;">Kanamangalam</a></li><li><a href="#" onclick="showPage('sls');return false;">SLS Mill</a></li></ul></div><div class="footer-col"><h4>Connect</h4><p>📞 <a href="tel:7667673102" style="color:var(--gold);">76676 73102</a><br>▶️ <a href="https://youtube.com/@kcjmichaelraj" target="_blank" style="color:var(--gold);">YouTube</a></p></div></div><div class="footer-bottom"><p>© 2025 Open Door Church Ministries. All rights reserved.</p><div class="social-links"><a href="https://youtube.com/@kcjmichaelraj" target="_blank">▶</a><a href="tel:7667673102">📞</a></div></div></footer>
+</div>
+
+<!-- ═══════════════ SHOP PAGE ═══════════════ -->
+<div id="page-shop" class="page">
+  <div class="shop-hero">
+    <p style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1;">✦ Open Door Church Ministries ✦</p>
+    <h1 style="position:relative;z-index:1;">Church <span>Bookshop</span></h1>
+    <p>Spirit-filled books, devotionals and resources to strengthen your faith and prayer life.</p>
+  </div>
+  <section class="shop-section">
+    <p class="section-label">Available Now</p>
+    <h2 class="section-title">Our Publications</h2>
+    <div class="divider"></div>
+    <div class="products-grid">
+      <div class="product-card aos">
+        <div class="product-img-wrap">
+          <img src="/mnt/user-data/uploads/1000106897.jpg" alt="Jebatherkana Kirubian Muthukal" class="product-img" onerror="this.style.background='linear-gradient(135deg,#1a0a30,#0f2460)';this.style.height='280px';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';"/>
+          <div class="product-badge">New</div>
+        </div>
+        <div class="product-body">
+          <h3>ஜெபத்தேர்கான கிருபியன் முத்துக்கள்<br><span style="font-size:0.85rem;color:var(--muted);font-family:'Inter',sans-serif;">Jebatherkana Kirubian Muthukal</span></h3>
+          <p>A precious collection of prayers and devotional pearls for the earnest believer — strengthening your prayer life and deepening your walk with God.</p>
+          <div class="product-footer"><div class="product-price">₹70 <span>/ copy</span></div><button class="btn-buy" onclick="addToCart()">Add to Cart 🛒</button></div>
+        </div>
+      </div>
+      <div class="product-card aos aos-delay-1">
+        <div class="product-img-wrap" style="height:280px;background:linear-gradient(135deg,#0a1840,#1a3a8f);display:flex;align-items:center;justify-content:center;font-size:4rem;">📖</div>
+        <div class="product-body">
+          <h3>More Books Coming Soon</h3>
+          <p>We will be adding more Spirit-filled books, devotionals, and prayer guides to our shop. Check back soon or call us for enquiries.</p>
+          <div class="product-footer"><div class="product-price" style="font-size:1rem;color:var(--muted);">Coming Soon</div><button class="btn-buy" style="background:rgba(26,58,143,0.1);color:var(--royal);cursor:default;" disabled>Notify Me</button></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px;background:var(--white);border-radius:14px;padding:36px;box-shadow:0 6px 30px rgba(0,0,0,0.06);text-align:center;" class="aos">
+      <p style="font-size:1rem;color:var(--muted);margin-bottom:8px;">📦 To order, call or visit us at the church</p>
+      <p style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--royal);font-weight:700;margin-bottom:4px;">📞 +91 76676 73102</p>
+      <p style="font-size:0.85rem;color:var(--muted);">Open Door Church Ministries · Arani, Tiruvannamalai District, Tamil Nadu</p>
+    </div>
+  </section>
+  <footer><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><img src="/mnt/user-data/uploads/1000106989.jpg" alt="Logo"/><div class="footer-logo-text">Open Door Church<br>Ministries · Arani</div></div><p>Books and resources to build your faith.</p></div><div class="footer-col"><h4>Shop</h4><ul><li><a href="#">All Books</a></li><li><a href="#">Prayer Resources</a></li><li><a href="#">Devotionals</a></li></ul></div><div class="footer-col"><h4>Order</h4><p>📞 <a href="tel:7667673102" style="color:var(--gold);">76676 73102</a><br><span style="cursor:pointer;color:var(--gold);" onclick="showPage('main')">← Back to Main Site</span></p></div></div><div class="footer-bottom"><p>© 2025 Open Door Church Ministries. All rights reserved.</p><div class="social-links"><a href="https://youtube.com/@kcjmichaelraj" target="_blank">▶</a></div></div></footer>
+</div>
+
+<!-- ═══════════════ KANAMANGALAM PAGE ═══════════════ -->
+<div id="page-kana" class="page">
+  <div class="branch-hero branch-hero-kana">
+    <div class="branch-badge badge-kana">✦ Open Door Church Ministries · Tamil Nadu ✦</div>
+    <h1>Church at<br><span style="color:var(--green-light);">Kanamangalam</span></h1>
+    <p>The main church of Open Door Church Ministries — a Spirit-filled congregation rooted in prayer, worship, and the Word of God.</p>
+    <div class="main-church-tag">⭐ Main Church · Headquarters</div>
+  </div>
+  <section class="branch-schedule">
+    <p class="section-label" style="color:var(--green);">Weekly Programme</p>
+    <h2 class="section-title">Meeting Schedule</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--green),var(--green-light));"></div>
+    <div class="schedule-grid">
+      <div class="schedule-card aos"><div class="schedule-card-top"><div class="day-badge day-badge-green">Sunday</div><div class="sc-info"><h3>Sunday Service</h3><p>Main weekly worship — praise, the Word and corporate prayer for all</p></div></div></div>
+      <div class="schedule-card aos aos-delay-1"><div class="schedule-card-top"><div class="day-badge day-badge-green">Friday</div><div class="sc-info"><h3>Bible Study</h3><p>Weekly teaching and study of Scripture — growing deeper in God's Word</p></div></div></div>
+      <div class="schedule-card aos aos-delay-2"><div class="schedule-card-top"><div class="day-badge day-badge-green">Last Friday</div><div class="sc-info"><h3>All Night Prayer</h3><p>Monthly all-night intercession — seeking God's face for breakthrough and revival</p></div></div></div>
+    </div>
+  </section>
+  <section class="youtube-section" id="youtube-kana">
+    <p class="section-label">Watch & Worship</p>
+    <h2 class="section-title">YouTube Channel</h2>
+    <div class="divider" style="background:linear-gradient(90deg,#ff4444,var(--flame));"></div>
+    <div class="yt-channel-banner">
+      <div class="yt-channel-logo" style="display:flex;align-items:center;justify-content:center;background:#222;font-size:2rem;">👤</div>
+      <div class="yt-channel-info"><h3>Pastor KCJ Michael Raj</h3><p>Sermons, worship, Bible teachings & Shorts — Tamil & English · Open Door Church Ministries</p><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-subscribe-btn">▶ Subscribe on YouTube</a></div>
+    </div>
+    <div class="yt-tabs"><button class="yt-tab active" onclick="switchTab('kana','videos',this)">📹 Videos</button><button class="yt-tab" onclick="switchTab('kana','shorts',this)">⚡ Shorts</button></div>
+    <div id="kana-videos">
+      <div class="yt-grid">
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#071a07,#0e2b10);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">▶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Sunday Worship Service — Kanamangalam</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a1a0a,#102a10);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">📖</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Bible Study — Friday Teaching</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a1518,#102020);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🌙</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">All Night Prayer — Monthly Intercession</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#101a00,#1a2a00);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🎶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Tamil Worship Songs & Praise</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a1a10,#102a18);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">⚡</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Healing & Miracle Service — Testimonies</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#071a07,#112211);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🕊️</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Holy Spirit — Power Within Believers</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:32px;"><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff;padding:13px 32px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.85rem;">▶ View All on YouTube</a></div>
+    </div>
+    <div id="kana-shorts" style="display:none;">
+      <div class="yt-grid shorts-grid">
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#071a07,#0e2b10);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">⚡</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Daily Devotion Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#0a1a0a,#102a10);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">🙏</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Prayer for Miracles</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#071207,#0e2010);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">✝️</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Faith Confession Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#101a00,#1a2800);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">🎶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Tamil Worship Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:32px;"><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff;padding:13px 32px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.85rem;">⚡ View All Shorts</a></div>
+    </div>
+  </section>
+  <section class="branch-contact"><p class="section-label" style="color:var(--gold-light);">Get In Touch</p><h2 class="section-title" style="color:var(--white);">Connect With Us</h2><div class="divider"></div><div class="contact-grid"><div class="contact-card"><div class="cc-icon">⭐</div><h3>Main Church</h3><p>Kanamangalam is the headquarters of Open Door Church Ministries — the mother church from which all branches grow.</p></div><div class="contact-card"><div class="cc-icon">📞</div><h3>Prayer Request</h3><p><a href="tel:7667673102">+91 76676 73102</a></p></div><div class="contact-card"><div class="cc-icon">▶️</div><h3>YouTube</h3><p><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank">@kcjmichaelraj</a></p></div><div class="contact-card"><div class="cc-icon">🎓</div><h3>Senior Pastor</h3><p>Pastor KCJ Michael Raj · D.E.E.E, B.Th</p></div></div></section>
+  <footer><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><img src="/mnt/user-data/uploads/1000106989.jpg" alt="Logo"/><div class="footer-logo-text">Open Door Church<br>Ministries · Kanamangalam</div></div><p>⭐ Main Church · Kanamangalam — Total Transformation through the Gospel.</p></div><div class="footer-col"><h4>Schedule</h4><ul><li><a href="#">Sunday Service</a></li><li><a href="#">Bible Study · Friday</a></li><li><a href="#">All Night Prayer · Last Friday</a></li></ul></div><div class="footer-col"><h4>Connect</h4><p>📞 <a href="tel:7667673102" style="color:var(--gold);">76676 73102</a><br><span style="cursor:pointer;color:var(--gold);" onclick="showPage('main')">← Back to Main Site</span></p></div></div><div class="footer-bottom"><p>© 2025 Open Door Church Ministries · Kanamangalam.</p><div class="social-links"><a href="https://youtube.com/@kcjmichaelraj" target="_blank">▶</a></div></div></footer>
+</div>
+
+<!-- ═══════════════ SLS MILL PAGE ═══════════════ -->
+<div id="page-sls" class="page">
+  <div class="branch-hero branch-hero-sls">
+    <div class="branch-badge badge-sls">✦ Open Door Church Ministries · Arani ✦</div>
+    <h1><span style="color:var(--gold);">SLS.MILL</span><br>Church</h1>
+    <p>A sub-church of Open Door Church Ministries under Kanamangalam — faithfully serving the SLS Mill community with the Gospel of Jesus Christ.</p>
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(232,184,75,0.12);border:1px solid rgba(232,184,75,0.3);color:rgba(255,255,255,0.6);padding:5px 14px;border-radius:20px;font-size:0.75rem;margin-top:14px;position:relative;z-index:1;">🏛 Sub Church under Kanamangalam Main Church</div>
+  </div>
+  <section class="branch-schedule">
+    <p class="section-label">Weekly Programme</p>
+    <h2 class="section-title">Meeting Schedule</h2>
+    <div class="divider"></div>
+    <div class="schedule-grid">
+      <div class="schedule-card aos"><div class="schedule-card-top"><div class="day-badge day-badge-royal">Sunday</div><div class="sc-info"><h3>Sunday Service</h3><p>Main weekly worship — praise, Word and prayer for the whole congregation</p></div></div></div>
+      <div class="schedule-card aos aos-delay-1"><div class="schedule-card-top"><div class="day-badge day-badge-royal">Wednesday</div><div class="sc-info"><h3>Bible Study</h3><p>Midweek teaching and Scripture study — growing deeper in God's Word</p></div></div></div>
+      <div class="schedule-card aos aos-delay-2"><div class="schedule-card-top"><div class="day-badge day-badge-royal">Thursday</div><div class="sc-info"><h3>Sisters' Prayer Meeting</h3><p>Dedicated prayer time for the women of our church to intercede together</p></div></div></div>
+      <div class="schedule-card aos aos-delay-3"><div class="schedule-card-top"><div class="day-badge day-badge-royal">Saturday</div><div class="sc-info"><h3>Fasting Prayer</h3><p>Corporate fasting and intercession — pressing in for miracles and breakthrough</p></div></div></div>
+      <div class="schedule-card aos"><div class="schedule-card-top"><div class="day-badge day-badge-royal">Saturday Eve</div><div class="sc-info"><h3>Evening Prayer</h3><p>Closing the week in worship — preparing hearts for Sunday's service</p></div></div></div>
+    </div>
+  </section>
+  <section class="youtube-section" id="youtube-sls">
+    <p class="section-label">Watch & Worship</p>
+    <h2 class="section-title">YouTube Channel</h2>
+    <div class="divider" style="background:linear-gradient(90deg,#ff4444,var(--flame));"></div>
+    <div class="yt-channel-banner">
+      <div class="yt-channel-logo" style="display:flex;align-items:center;justify-content:center;background:#222;font-size:2rem;">👤</div>
+      <div class="yt-channel-info"><h3>Pastor KCJ Michael Raj</h3><p>Sermons, worship, Bible teachings & Shorts — Tamil & English · Open Door Church Ministries</p><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-subscribe-btn">▶ Subscribe on YouTube</a></div>
+    </div>
+    <div class="yt-tabs"><button class="yt-tab active" onclick="switchTab('sls','videos',this)">📹 Videos</button><button class="yt-tab" onclick="switchTab('sls','shorts',this)">⚡ Shorts</button></div>
+    <div id="sls-videos">
+      <div class="yt-grid">
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#1a0a0a,#2a1010);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">▶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Sunday Worship — SLS Mill Church</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a1a0a,#102a10);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">📖</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Bible Teaching — God's Word for Today</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a0a1a,#10102a);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🙏</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Fasting Prayer & Intercession</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#1a1000,#2a2000);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🎶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Tamil Worship Songs & Praise</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#1a0a1a,#2a102a);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">⚡</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Healing & Miracle Service</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb" style="background:linear-gradient(135deg,#0a1a1a,#102a2a);"><div style="color:rgba(255,255,255,0.3);font-size:3rem;">🕊️</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title">Holy Spirit — Power Within Believers</div><div class="yt-card-meta">Watch on YouTube</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:32px;"><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff;padding:13px 32px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.85rem;">▶ View All on YouTube</a></div>
+    </div>
+    <div id="sls-shorts" style="display:none;">
+      <div class="yt-grid shorts-grid">
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#1a0a0a,#2a1010);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">⚡</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Daily Devotion Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#0a0a1a,#10102a);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">🙏</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Prayer for Miracles</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#1a0a1a,#2a102a);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">✝️</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Faith Confession Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+        <a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" class="yt-card"><div class="yt-thumb shorts-thumb" style="background:linear-gradient(160deg,#1a1000,#2a2000);"><div style="color:rgba(255,255,255,0.3);font-size:2.5rem;">🎶</div><div class="yt-play-overlay"><div class="yt-play-btn"></div></div></div><div class="yt-card-body"><div class="yt-card-title" style="-webkit-line-clamp:3;">Tamil Worship Short</div><div class="yt-card-meta">#Shorts</div></div></a>
+      </div>
+      <div style="text-align:center;margin-top:32px;"><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#ff0000;color:#fff;padding:13px 32px;border-radius:6px;text-decoration:none;font-weight:700;font-size:0.85rem;">⚡ View All Shorts</a></div>
+    </div>
+  </section>
+  <section class="branch-contact"><p class="section-label" style="color:var(--gold-light);">Get In Touch</p><h2 class="section-title" style="color:var(--white);">Connect With Us</h2><div class="divider"></div><div class="contact-grid"><div class="contact-card"><div class="cc-icon">🏛</div><h3>Sub Church</h3><p>SLS Mill is a branch of Open Door Church Ministries under the main Kanamangalam church.</p></div><div class="contact-card"><div class="cc-icon">📞</div><h3>Prayer Line</h3><p><a href="tel:7667673102">+91 76676 73102</a></p></div><div class="contact-card"><div class="cc-icon">▶️</div><h3>YouTube</h3><p><a href="https://youtube.com/@kcjmichaelraj?si=Zi_XL5WBwOW-feaO" target="_blank">@kcjmichaelraj</a></p></div><div class="contact-card"><div class="cc-icon">🎓</div><h3>Senior Pastor</h3><p>Pastor KCJ Michael Raj · D.E.E.E, B.Th</p></div></div></section>
+  <footer><div class="footer-top"><div class="footer-brand"><div class="footer-logo"><img src="/mnt/user-data/uploads/1000106989.jpg" alt="Logo"/><div class="footer-logo-text">Open Door Church<br>Ministries · SLS Mill</div></div><p>SLS Mill — sub-church of Open Door Church Ministries, Kanamangalam.</p></div><div class="footer-col"><h4>Schedule</h4><ul><li><a href="#">Sunday Service</a></li><li><a href="#">Bible Study · Wednesday</a></li><li><a href="#">Sisters' Prayer · Thursday</a></li><li><a href="#">Fasting Prayer · Saturday</a></li></ul></div><div class="footer-col"><h4>Connect</h4><p>📞 <a href="tel:7667673102" style="color:var(--gold);">76676 73102</a><br><span style="cursor:pointer;color:var(--gold);" onclick="showPage('main')">← Back to Main Site</span></p></div></div><div class="footer-bottom"><p>© 2025 Open Door Church Ministries · SLS Mill.</p><div class="social-links"><a href="https://youtube.com/@kcjmichaelraj" target="_blank">▶</a></div></div></footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><strong id="toast-title"></strong><span id="toast-msg"></span></div>
+
+<script>
+  function toggleMobileNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('navHamburger').classList.toggle('open');
+  }
+  function toggleDropdown(btn) {
+    if (window.innerWidth > 900) return;
+    const li = btn.closest('li');
+    document.querySelectorAll('.nav-links > li').forEach(el => { if (el !== li) el.classList.remove('dd-open'); });
+    li.classList.toggle('dd-open');
+  }
+  document.getElementById('navLinks').addEventListener('click', e => {
+    if (e.target.closest('.nav-dropdown a')) {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('navHamburger').classList.remove('open');
+    }
+  });
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(checkAOS, 100);
+  }
+  function openModal() { document.getElementById('signinModal').classList.add('open'); }
+  function closeModal() { document.getElementById('signinModal').classList.remove('open'); }
+  function handleSignIn() { closeModal(); showToast('Welcome!', 'Signing you in...'); }
+  document.getElementById('signinModal').addEventListener('click', function(e) { if(e.target===this) closeModal(); });
+  function showToast(title, msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-title').textContent = title;
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  function addToCart() { showToast('Added to Cart! 🛒', 'Jebatherkana Kirubian Muthukal — ₹70'); }
+  function switchTab(branch, tab, btn) {
+    btn.closest('.yt-tabs').querySelectorAll('.yt-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(branch + '-videos').style.display = tab === 'videos' ? 'block' : 'none';
+    document.getElementById(branch + '-shorts').style.display = tab === 'shorts' ? 'block' : 'none';
+  }
+  // Particles
+  const pContainer = document.getElementById('particles');
+  const colors = ['rgba(232,184,75,','rgba(232,120,32,','rgba(91,163,208,','rgba(255,255,255,'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div'); p.className = 'particle';
+    const size = Math.random() * 4 + 1, color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `width:${size}px;height:${size}px;background:${color}${Math.random()*0.4+0.1});left:${Math.random()*100}%;animation-duration:${Math.random()*20+15}s;animation-delay:${Math.random()*15}s;`;
+    pContainer.appendChild(p);
+  }
+  // AOS
+  function checkAOS() {
+    document.querySelectorAll('.aos').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', checkAOS);
+  checkAOS();
+  // Smooth anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const t = document.querySelector(this.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
